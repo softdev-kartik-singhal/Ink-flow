@@ -8,7 +8,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from PIL import Image, ImageOps
-from .geometry import flatten, proposals, overlay
+from .geometry import flatten, proposals, overlay, deskew
 from .arrows import candidates, connect
 from .model import classify
 
@@ -57,7 +57,7 @@ def analyze(raw):
             raise ValueError("Image size")
         gray = ImageOps.exif_transpose(im).convert("L")
         gray.thumbnail((1600, 1600))
-        image, inverse = flatten(np.asarray(gray))
+        image, inverse = deskew(*flatten(np.asarray(gray)))
     mask, regions = proposals(image)
     boxes = [b for b, _ in regions]
     shapes = classify([c for _, c in regions])

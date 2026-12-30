@@ -63,3 +63,31 @@ def overlay(box, inverse, size):
         / size
     )
     return [*q.min(0), *np.ptp(q, axis=0)]
+
+
+def deskew(gray, inverse):
+    h, w = gray.shape
+    lines = cv2.HoughLinesP(
+        cv2.Canny(gray, 60, 150),
+        1,
+        np.pi / 360,
+        65,
+        minLineLength=max(65, w // 6),
+        maxLineGap=5,
+    )
+    if lines is None:
+        return gray, inverse
+    lines = lines.reshape(-1, 1, 4)
+    delta = lines[:, 0, 2:] - lines[:, 0, :2]
+    angles = np.degrees(np.arctan2(delta[:, 1], delta[:, 0]))
+    horizontal = (angles + 90) % 180 - 90
+    near = horizontal[np.abs(horizontal) < 14]
+    if len(near) < 4:
+        return gray, inverse
+    angle = float(np.median(near))
+    if abs(angle) < 0.6:
+        return gray, inverse
+    matrix = cv2.getRotationMatrix2D((w / 2, h / 2), angle, 1)
+    return cv2.warpAffine(
+        gray, matrix, (w, h), borderValue=255
+    ), inverse @ np.linalg.inv(np.vstack([matrix, [0, 0, 1]]))

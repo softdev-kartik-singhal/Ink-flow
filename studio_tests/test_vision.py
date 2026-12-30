@@ -52,3 +52,12 @@ def test_metrics():
 
     assert edits("Print n", "Printn") == 1
     assert iou((0, 0, 2, 2), (1, 0, 2, 2)) == 1 / 3
+
+
+def test_rotated_shafts():
+    from studio.study import case
+    from studio.geometry import deskew
+
+    image, _ = deskew(case("rotation")[0], np.eye(3))
+    mask, regions = proposals(image)
+    assert len(candidates(mask, [box for box, _ in regions])) == 4

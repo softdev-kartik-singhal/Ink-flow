@@ -175,6 +175,7 @@ function App() {
       <label key={branch}>
         {branch || "Next"}
         <select
+          aria-label={branch || "Next"}
           value={edge?.to || ""}
           onChange={(e) => {
             const rest = edges.filter((t) => t !== edge);
