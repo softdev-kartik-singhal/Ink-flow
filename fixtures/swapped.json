@@ -1,0 +1,18 @@
+{
+  "nodes": [
+    {"id":"S","kind":"Start"},
+    {"id":"A","kind":"Read","name":"n"},
+    {"id":"B","kind":"Decision","expr":"n % 2 == 0"},
+    {"id":"C","kind":"Print","text":"even"},
+    {"id":"D","kind":"Print","text":"odd"},
+    {"id":"E","kind":"End"}
+  ],
+  "edges": [
+    {"id":"e1","from":"S","to":"A"},
+    {"id":"e2","from":"A","to":"B"},
+    {"id":"e3","from":"B","to":"D","branch":"yes"},
+    {"id":"e4","from":"B","to":"C","branch":"no"},
+    {"id":"e5","from":"C","to":"E"},
+    {"id":"e6","from":"D","to":"E"}
+  ]
+}
