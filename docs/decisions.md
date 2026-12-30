@@ -23,3 +23,10 @@ permissions and returns JSON on stdout. No persistence, image fields, review
 flags, API or revision counter yet. Phase 2 needs revision-bound traces before
 multi-edit workflows. Snapshots copy the environment so later writes cannot
 change earlier steps.
+
+4. Local studio uses a single loopback process and random per-diagram IDs.
+Only run on a trusted single-user machine. Images are processed transiently,
+with preview pixels retained by the browser. In-memory records keep original
+predictions, the latest edited graph, review flag and revision. Every write
+compares the revision under a lock. Delete, expiry or shutdown removes records.
+No cloud storage or external inference. Manual charts start with empty predictions.

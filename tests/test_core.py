@@ -41,7 +41,7 @@ def test_reversed():
         ("edges", 2, {"to": "D"}, "unreachable"),
         ("edges", 2, {"branch": "no"}, "duplicate branch"),
         ("edges", 4, {"to": "C"}, "cannot reach End"),
-        ("edges", 4, {"to": "B"}, "cycle"),
+        ("edges", 5, {"to": "B"}, "cycle"),
         ("nodes", 2, {"expr": "x == 0"}, "undefined"),
         ("nodes", 3, {"id": "D"}, "duplicate ID"),
         ("edges", 0, {"id": "A"}, "duplicate ID"),

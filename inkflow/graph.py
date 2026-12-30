@@ -18,6 +18,8 @@ class Graph:
     start: str
     nodes: dict[str, Node]
     routes: dict[str, dict[str, str]]
+    loops: set[str]
+    joins: dict[str, str]
 
 
 def decode(row: dict[str, Any]) -> Node:
@@ -109,10 +111,44 @@ def validate(data: Any) -> Graph:
         raise ValueError("unreachable node")
     if walk(end, parents) != nodes.keys():
         raise ValueError("cannot reach End")
+    # Cut only single-entry, straight-line yes bodies returning to their guard.
+    loops: set[str] = set()
+    forward = {k: set(v.values()) for k, v in routes.items()}
+    for guard, route in routes.items():
+        if "yes" not in route:
+            continue
+        prev, cur = guard, route["yes"]
+        body: set[str] = set()
+        while (
+            cur != guard
+            and cur not in body
+            and nodes[cur].kind in {"Assign", "Print", "Read"}
+            and parents[cur] == {prev}
+        ):
+            body.add(cur)
+            prev, cur = cur, routes[cur][""]
+        if cur == guard and body:
+            loops.add(guard)
+            parents[guard].remove(prev)
+            forward[prev] = {route["no"]}
     try:
         order = list(TopologicalSorter(parents).static_order())
     except CycleError:
         raise ValueError("unsupported cycle") from None
+    post: dict[str, set[str]] = {}
+    joins: dict[str, str] = {}
+    for k in reversed(order):
+        children = {routes[k]["no"]} if k in loops else forward[k]
+        common = (
+            set.intersection(*(post[c] for c in children))
+            if children and all(c in post for c in children)
+            else set()
+        )
+        if "yes" in routes[k] and k not in loops:
+            if not common:
+                raise ValueError("unsupported jump")
+            joins[k] = max(common, key=lambda c: len(post[c]))
+        post[k] = common | {k}
     defined: dict[str, set[str]] = {}
     for key in order:
         node = nodes[key]
@@ -126,4 +162,4 @@ def validate(data: Any) -> Graph:
         if node.name:
             known.add(node.name)
         defined[key] = known
-    return Graph(start, nodes, routes)
+    return Graph(start, nodes, routes, loops, joins)
