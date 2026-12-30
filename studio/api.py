@@ -1,4 +1,7 @@
 import asyncio
+import os
+import signal
+import math
 import json
 import secrets
 import sys
@@ -23,7 +26,10 @@ jobs = asyncio.Semaphore(2)
 async def local(request: Request, call_next):
     if request.method != "GET" and request.headers.get("x-inkflow") != "studio":
         return PlainTextResponse("Local studio only", 403)
-    response = await call_next(request)
+    try:
+        response = await call_next(request)
+    except TimeoutError:
+        return PlainTextResponse("Request deadline exceeded", 408)
     response.headers["Cache-Control"] = "no-store"
     return response
 
@@ -75,6 +81,7 @@ def create(graph, **extra):
         expires=time.monotonic() + 3600,
         **extra,
     )
+    asyncio.get_running_loop().call_later(3600, records.pop, key, None)
     return records[key]
 
 
@@ -93,13 +100,18 @@ async def photo(req: Request):
         raise HTTPException(429, "Recognition busy, retry shortly")
     async with jobs:
         worker = await asyncio.create_subprocess_exec(
-            sys.executable, "-m", "studio.vision", stdin=-1, stdout=-1
+            sys.executable,
+            "-m",
+            "studio.vision",
+            stdin=-1,
+            stdout=-1,
+            start_new_session=True,
         )
         try:
             out, _ = await asyncio.wait_for(worker.communicate(raw), 25)
         except (TimeoutError, asyncio.CancelledError):
             if worker.returncode is None:
-                worker.kill()
+                os.killpg(worker.pid, signal.SIGKILL)
             await worker.wait()
             raise HTTPException(504, "Recognition deadline exceeded")
         if worker.returncode:
@@ -132,6 +144,21 @@ async def patch(key: str, req: Request):
     data = await payload(req)
     row = check(key, data)
     graph = data.get("graph")
+    positions = data.get("positions", {})
+    if (
+        not isinstance(positions, dict)
+        or len(positions) > 256
+        or any(
+            not isinstance(point, dict)
+            or set(point) != {"x", "y"}
+            or any(
+                type(v) not in (int, float) or abs(v) > 1000000 or not math.isfinite(v)
+                for v in point.values()
+            )
+            for point in positions.values()
+        )
+    ):
+        raise HTTPException(422, "Invalid positions")
     try:
         export(graph)
     except ValueError as e:

@@ -45,3 +45,10 @@ def test_perspective():
         pts[[0, 2]],
         atol=2,
     )
+
+
+def test_metrics():
+    from studio.study import edits, iou
+
+    assert edits("Print n", "Printn") == 1
+    assert iou((0, 0, 2, 2), (1, 0, 2, 2)) == 1 / 3

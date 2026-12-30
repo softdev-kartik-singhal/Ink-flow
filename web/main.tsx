@@ -99,6 +99,7 @@ function App() {
     }
   }
   function open(d: Doc) {
+    sessionStorage.setItem("active", d.id);
     set(d);
     G(d.graph);
     P(d.positions || {});
@@ -113,6 +114,12 @@ function App() {
     setTimeout(() => flow.fitView({ padding: 0.18 }), 100);
   }
   function load(name: string, file?: File) {
+    if (doc && dirty && !confirm("Switch diagrams and discard unsaved edits?"))
+      return;
+    if (file && file.size > 5242880) {
+      E("Photo exceeds 5 MiB");
+      return;
+    }
     task(async () => {
       const d = await request(
         file ? "photo" : "diagrams",
@@ -131,7 +138,18 @@ function App() {
     });
   }
   useEffect(() => {
-    load("parity");
+    const saved = sessionStorage.getItem("active");
+    if (saved)
+      task(async () => {
+        try {
+          open(await request("diagrams/" + saved, undefined, "GET"));
+          M("Restored chart");
+        } catch {
+          sessionStorage.removeItem("active");
+          open(await request("diagrams", { demo: "parity" }));
+        }
+      });
+    else load("parity");
   }, []);
   function update(item: Item) {
     change({ ...graph, nodes: nodes.map((n) => (n.id === active ? item : n)) });
@@ -189,7 +207,9 @@ function App() {
           <i>↳</i> InkFlow
         </strong>
         <span>Diagram studio</span>
-        <button onClick={() => upload.current?.click()}>↑ Import photo</button>
+        <button disabled={busy} onClick={() => upload.current?.click()}>
+          ↑ Import photo
+        </button>
         <input
           hidden
           type="file"
@@ -234,6 +254,7 @@ function App() {
           onClick={() =>
             task(async () => {
               await request(key, undefined, "DELETE");
+              sessionStorage.removeItem("active");
               set(undefined);
               change(original);
               URL.revokeObjectURL(photo);
@@ -260,7 +281,7 @@ function App() {
           </button>
         </p>
       )}
-      <main className={photo ? "split" : ""}>
+      <main inert={busy} className={photo ? "split" : ""}>
         {photo && (
           <section>
             <h3>Source photo</h3>
