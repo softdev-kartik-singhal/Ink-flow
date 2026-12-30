@@ -28,5 +28,30 @@ change earlier steps.
 Only run on a trusted single-user machine. Images are processed transiently,
 with preview pixels retained by the browser. In-memory records keep original
 predictions, the latest edited graph, review flag and revision. Every write
-compares the revision under a lock. Delete, expiry or shutdown removes records.
+compares the revision in one synchronous event-loop section. Delete, expiry or shutdown removes records.
 No cloud storage or external inference. Manual charts start with empty predictions.
+
+5. Cut a recognised loop back edge before the parent-first pass.
+For an ordinary Decision, intersect the sets of nodes guaranteed on
+both continuations in reverse order. Emit to the nearest common
+post-dominator, then write that continuation once. Never run downloaded
+programs on the server. Isolated tests cover trusted fixtures only.
+6. Contours supply candidate boxes. A CNN scores normalized silhouettes.
+This keeps training small but misses broken outlines. Two Tesseract readings
+per crop preserve grayscale and thresholded evidence. Centerline sampling
+from a thick tip candidate tests straight shaft continuity. No crossing
+becomes a node merely because lines touch.
+
+```mermaid
+flowchart LR
+  Browser -->|bounded upload| FastAPI
+  FastAPI --> Worker
+  Worker --> Rectify --> Contours --> CNN
+  CNN --> OCR --> Draft
+  Contours --> Arrows --> Draft
+  Draft --> Browser
+  Browser -->|revision and review| FastAPI
+  FastAPI --> Validator
+  Validator --> Trace
+  Validator --> Python
+```

@@ -1,9 +1,47 @@
 # InkFlow
 
-Trace a hand-authored algorithm offline. This first milestone checks a directed
-graph and records every successful step. The included charts are synthetic.
+Import a JPEG or PNG, compare the proposed graph to the photo, fix text
+and arrows, step through execution and download reviewed Python. Includes
+manual entry and synthetic examples. Recognition is experimental.
 
-## Clean start on macOS
+## Run the full studio on macOS
+
+Tested on Apple Silicon with Python 3.12 and Node 22.18. From the repository root
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-studio.lock
+npm --prefix web ci --cache .private/npm
+npm --prefix web run build
+python -m uvicorn studio.api:app --host 127.0.0.1 --port 8173 --no-access-log
+```
+
+Open http://127.0.0.1:8173. Once installed, processing runs locally. Stop
+with Control-C. Use one worker. Restart clears all in-memory records.
+
+**Demo** · Import fixtures/read.png. Compare N0–N3 with the image.
+Select a node to edit its kind, text and successors. Drag to move or use
+the keyboard node selector and arrow keys on a focused canvas node.
+Check the review box, Validate & save, then Run trace. Expect 7. Step
+through visits and export inkflow.py. The trusted demo runs with
+`python -I inkflow.py '{"n":7}'` and prints visits and output as JSON.
+For the swapped demo, set yes to C and no to D. Expect odd for 7.
+
+Use a clear page with closed shapes and separated, straight, filled arrows.
+Use Read n, n = n + 1, Print n or Print "even" on one line. Choose manual
+entry for unsupported layouts or missing OCR. Inspect both raw readings.
+The graph and raw predictions expire after one hour. Browser reload restores
+the last saved graph in that tab. Reimport to recover the source preview.
+Delete removes the active record. Keep originals separately.
+
+Run `python -m pytest -q` after full setup. With Chrome installed and the
+server running use `(cd web && node smoke.mjs)`. For OCR issues check that
+npm ci completed and node is on PATH. For stale edits, copy pending changes
+before reloading. See [API and privacy](docs/studio.md) and
+[release evidence and demo](docs/release.md).
+
+## Lightweight CLI only
 
 From the repository root with Python 3.12 installed, run
 
@@ -11,7 +49,7 @@ From the repository root with Python 3.12 installed, run
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-dev.lock
-python -m pytest -q
+python -m pytest -q tests
 ```
 
 Only development tools require installation. The CLI uses the standard library.

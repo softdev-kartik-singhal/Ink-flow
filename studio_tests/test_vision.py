@@ -61,3 +61,21 @@ def test_rotated_shafts():
     image, _ = deskew(case("rotation")[0], np.eye(3))
     mask, regions = proposals(image)
     assert len(candidates(mask, [box for box, _ in regions])) == 4
+
+
+def test_paired_study(tmp_path):
+    import json
+    from studio.field import evaluate
+
+    (tmp_path / "sample.png").write_bytes(Path("fixtures/read.png").read_bytes())
+    case = {
+        "image": "sample.png",
+        "consent": True,
+        "cases": [{"inputs": {"n": 7}, "output": ["odd"]}],
+        "reviewed": json.loads(Path("fixtures/parity.json").read_text()),
+        "edits": 2,
+        "seconds": 10,
+    }
+    (tmp_path / "manifest.json").write_text(json.dumps([case]))
+    data = evaluate(tmp_path)
+    assert data["automatic"]["wrong"] == 1 and data["corrected"]["passed"] == 1

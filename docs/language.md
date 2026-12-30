@@ -7,7 +7,11 @@ Print takes exactly one of text (literal) or expr (decimal result).
 Each edge has id, from, to and optional branch. Decision requires one yes
 and one no. All other nodes have one unlabelled successor except End with none.
 IDs are globally unique. Use one Start and one End. Every node must lie on
-a Start to End route. Cycles are invalid.
+a Start to End route. A Decision may repeat a nonempty straight-line yes body of Read, Assign
+and Print nodes that returns to that guard with no other entry. No exits
+the loop. Other cycles are invalid. The body may run zero times, so its
+new variables are unavailable after the loop. Export rejects unstructured
+jumps and nesting deeper than 16 levels.
 
     comparison = sum ("==" | "!=" | "<" | "<=" | ">" | ">=") sum
     sum = term { ("+" | "-") term }

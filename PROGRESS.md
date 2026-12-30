@@ -52,3 +52,30 @@ for a stale edit returning 409 and preserving the newer revision. Add the
 correction editor, trace table and structured export with reviewed parity
 comparisons. Keep the interpreter offline. Push verified milestone commits
 to Ink-flow without co-authors, update the handoff and pause.”
+
+## Studio handoff · phases 2–6
+
+The following supersedes the original phase 1 pause. See README for exact
+setup, demo, reset and validation commands and docs/release.md for evidence.
+
+| Phase | Revision and delivered change | Observed check |
+|---|---|---|
+| 2 | 5f5985e · FastAPI, React Flow, typed exporter | Stale revision rejected, exported parity matches interpreter |
+| 3 | bf66ad0 · defusedxml, OpenCV and FC conversion | 672 private conversions, pattern overlap |
+| 4 | bf66ad0 · PyTorch CNN and Tesseract.js | Printn inferred as Print n, raw retained |
+| 5 | 5f5985e and bf66ad0 · loop guard and ranked shafts | Crossing preserved, stationary loop bounded |
+| 6 | 7fc3863 and 7980edc · SciPy matching, expiry, deskew and Chrome tests | 3/4 synthetic charts initially, 4/4 on rerun |
+
+Full suite on Darwin arm64 passed 44 tests with no skips. Starlette warns
+about the current HTTPX test adapter. Vite ignores an upstream use-client
+directive. Core mypy, Ruff, pip check and web build passed locally.
+Chrome verified swapped repair, export download, 390px layout and image
+to output. Hosted CI status is separate. Interview material continues
+in docs/interviews/studio.md.
+
+Continuation prompt for the remaining evidence
+
+“Use the authorised photos and manifest in .private/field. Freeze the
+release revision, run the paired field evaluation and report automatic
+and reviewed results separately. Keep private inputs off GitHub. Report
+missing evidence explicitly.”

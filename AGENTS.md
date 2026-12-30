@@ -17,3 +17,8 @@ python -m pytest -q
 ```
 
 Update setup, decisions, progress, roadmap and phase interview notes.
+
+Use README full setup before running studio tests. The core-only command is
+`python -m pytest -q tests`. Also run `npm --prefix web run build` and
+the Chrome smoke test. Keep private data, study inputs and FC files out
+of commits. Distinguish synthetic checks from real user measurements.

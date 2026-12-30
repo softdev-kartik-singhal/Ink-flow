@@ -1,0 +1,180 @@
+{
+  "revision": "7980edcf8393e57e543866d0d5ee0346e2739744",
+  "machine": "Darwin arm64",
+  "python": "3.12.7",
+  "seconds": 1.52484212499985,
+  "mode": "automatic synthetic increment, IoU >= 0.5",
+  "inputs": [
+    0,
+    7,
+    -4
+  ],
+  "samples": 4,
+  "failures": 0,
+  "rows": [
+    {
+      "style": "clean",
+      "boxes": [
+        5,
+        5,
+        5
+      ],
+      "links": [
+        4,
+        4,
+        4
+      ],
+      "raw": [
+        "Start",
+        "Start",
+        "Read n",
+        "Read n",
+        "n=n+1",
+        "n=n+1",
+        "Printn",
+        "Print n",
+        "End",
+        "End"
+      ],
+      "texts": [
+        "Start",
+        "Read n",
+        "n=n+1",
+        "Printn",
+        "End"
+      ],
+      "exact": 3,
+      "characters": 30,
+      "errors": 5,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "style": "shadow",
+      "boxes": [
+        5,
+        5,
+        5
+      ],
+      "links": [
+        4,
+        4,
+        4
+      ],
+      "raw": [
+        "Start",
+        "Start",
+        "Read n",
+        "Read n",
+        "n=n+1",
+        "n=n+1",
+        "Print n",
+        "Print n",
+        "End",
+        "End"
+      ],
+      "texts": [
+        "Start",
+        "Read n",
+        "n=n+1",
+        "Print n",
+        "End"
+      ],
+      "exact": 4,
+      "characters": 30,
+      "errors": 4,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "style": "blur",
+      "boxes": [
+        5,
+        5,
+        5
+      ],
+      "links": [
+        4,
+        4,
+        4
+      ],
+      "raw": [
+        "Start",
+        "Start",
+        "",
+        "Read n",
+        "n=n+1",
+        "n=n+l",
+        "Print n",
+        "Printn",
+        "End",
+        "End"
+      ],
+      "texts": [
+        "Start",
+        "",
+        "n=n+1",
+        "Print n",
+        "End"
+      ],
+      "exact": 3,
+      "characters": 30,
+      "errors": 10,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "style": "rotation",
+      "boxes": [
+        5,
+        5,
+        5
+      ],
+      "links": [
+        4,
+        4,
+        4
+      ],
+      "raw": [
+        "Start",
+        "Start",
+        "Read n",
+        "Read n",
+        "n=n+1",
+        "n=n+1",
+        "Printn",
+        "Print n",
+        "End",
+        "End"
+      ],
+      "texts": [
+        "Start",
+        "Read n",
+        "n=n+1",
+        "Printn",
+        "End"
+      ],
+      "exact": 3,
+      "characters": 30,
+      "errors": 5,
+      "checks": [
+        true,
+        true,
+        true
+      ],
+      "passed": true
+    }
+  ]
+}
